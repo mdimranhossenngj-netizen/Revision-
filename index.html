@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>রিভিশন ট্রাকার</title>
+<style>
+:root{--bg:#f5f4ef;--card:#fff;--tx:#1d2125;--mut:#69727d;--ac:#2f6f5e;--ac2:#e2f0ea;--bd:#e6e3db;--warn:#c2410c;--warn2:#fdebdc;--bl:#2563eb;color-scheme:light}
+:root[data-t=dark]{--bg:#14171a;--card:#1d2226;--tx:#e8eaed;--mut:#9aa3ab;--ac:#5fb59d;--ac2:#1d3a32;--bd:#2b3237;--warn:#fb923c;--warn2:#3a2616;--bl:#7aa7ff;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-t=light]){--bg:#14171a;--card:#1d2226;--tx:#e8eaed;--mut:#9aa3ab;--ac:#5fb59d;--ac2:#1d3a32;--bd:#2b3237;--warn:#fb923c;--warn2:#3a2616;--bl:#7aa7ff;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 100px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px}.top h1{font-size:21px;margin:0;flex:1}
+h2{font-size:14px;margin:20px 0 8px;color:var(--mut);font-weight:600}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11.5px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+.nav button span{font-size:20px}.nav button.on{color:var(--ac);font-weight:600}.nav i{position:absolute;top:3px;left:56%;background:var(--warn);color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:0 5px}
+.card,.it{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:10px}
+.it{border-left:5px solid var(--c,var(--ac))}.it.sub{margin:10px 0 0 8px;background:transparent}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp{flex:1}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px}
+.btn.s{padding:6px 11px;font-size:13px}.btn.g{background:var(--ac2);color:var(--ac)}.btn.w{background:var(--warn2);color:var(--warn)}.btn:disabled{opacity:.45}
+.btn.big{width:100%;padding:14px;font-size:16px;margin-top:4px}
+.lk{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:4px}.lk.r{color:var(--warn)}
+input,textarea,select{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 11px;font:inherit;font-size:16px}
+.row input,.row select{flex:1;width:auto;min-width:0}textarea{margin:8px 0;min-height:60px;resize:vertical}label{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
+.chip{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mut);background:none;font-family:inherit}
+.chip.ok{background:var(--ac2);color:var(--ac);border-color:transparent}.chip.now{border-color:var(--ac);color:var(--ac)}.chip.late{background:var(--warn2);color:var(--warn);border-color:transparent}
+.chip.t{background:var(--ac2);color:var(--ac);border-color:transparent}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.muted{color:var(--mut);font-size:13px}.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}.list>*{margin:0}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;text-align:left;color:var(--tx);font:inherit;display:flex;flex-direction:column;gap:2px}
+.hc .ic{font-size:22px}.hc small{color:var(--mut);font-size:12.5px}.hc b{font-size:22px;color:var(--ac)}.hc em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.hc.w b{color:var(--warn)}.hc.on{outline:2px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}.stat b{display:block;font-size:24px;color:var(--ac)}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--ac)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}
+.cols div{flex:1;text-align:center;font-size:10px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.cols i{display:block;background:var(--ac);min-height:0}.cols i.n{background:var(--bl);border-radius:3px 3px 0 0}
+.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--bd) 0)}
+.ring b{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:14px}
+.sj{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.sj button,.seg button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px}
+.sj button.on{background:var(--c);color:#fff;border-color:var(--c)}.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);border:0;font-family:inherit}.pill.late{background:var(--warn2);color:var(--warn)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 6px}.sheet.wide{max-width:780px}
+.qc{border:1px solid var(--bd);border-radius:12px;padding:11px;margin-bottom:8px}.qq{white-space:pre-wrap}.qa{background:var(--ac2);border-radius:10px;padding:9px 11px;margin-top:8px;white-space:pre-wrap}.thumbs img{height:56px;border-radius:6px;margin:2px}.th{display:inline-flex;align-items:center;margin:2px;gap:2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav" id="nav"></nav>
+<div id="modal"></div>
+<script>
+const COL=['#2f6f5e','#2563eb','#c2410c','#7c3aed','#be185d','#0f766e','#a16207'],DFN=['','সহজ','মাঝারি','কঠিন'],IMN=['','কম','মাঝারি','বেশি'];
+const $=s=>document.querySelector(s),ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>fmt(new Date());
+const add=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return fmt(d)};
+const diff=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+const bn=n=>Number(n).toLocaleString('bn-BD');
+const dl=s=>new Date(s+'T12:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function norm(o){o=o||{};o.subjects=(o.subjects||[]).map((s,i)=>({c:COL[i%7],u:0,...s}));
+ o.items=(o.items||[]).map(x=>({df:2,im:2,tg:[],fg:0,note:'',pa:null,st:null,sch:[],dn:[],u:0,qs:[],...x}));
+ o.log=o.log||[];o.del=o.del||{};o.set={iv:[1,3,7,15,30],theme:'auto',...(o.set||{})};o.su=o.su||0;return o}
+let S=norm(ld('rt3')),CFG=ld('rt3cfg')||{};
+let tab='home',hv=null,sel=null,del=null,op=new Set(),q='',sm='w',fr=add(today(),-6),to=today(),modal=false,merr='',busy=0,st0='',ip=null,tm=null,imsg='',qi=null,qsh=null,qf=false,qshow=new Set(),qe=null,gen=null,AI=ld('rt3ai')||{},cmsg='';
+const T=x=>{x.u=Date.now();return x},subj=id=>S.subjects.find(s=>s.id===id),IV=()=>S.set.iv;
+const pc=()=>{try{localStorage.setItem('rt3cfg',JSON.stringify(CFG))}catch(e){}};
+const persist=()=>{try{localStorage.setItem('rt3',JSON.stringify(S))}catch(e){}};
+function commit(){persist();CFG.dirty=1;pc();clearTimeout(tm);tm=setTimeout(sync,6000)}
+const L=(t,it,d)=>S.log.push({k:uid(),d:d||today(),t,i:it.id,s:it.sj});
+const path=it=>{const p=it.pa&&S.items.find(x=>x.id===it.pa);return esc((subj(it.sj)||{nm:''}).nm)+' › '+(p?esc(p.nm)+' › ':'')+esc(it.nm)};
+function study(it,d){it.st=d;it.sch=IV().map(n=>add(d,n));it.dn=IV().map(()=>0);L('n',it,d);T(it)}
+const nxt=it=>it.st?it.dn.indexOf(0):-1;
+function dues(){const t=today(),r=[];S.items.forEach(it=>{const i=nxt(it);if(i>=0&&it.sch[i]<=t)r.push({it,i,due:it.sch[i]})});
+ return r.sort((a,b)=>(a.due<b.due?-1:a.due>b.due?1:0)||b.it.df-a.it.df||b.it.im-a.it.im)}
+const isDone=it=>it.st&&it.dn.length&&it.dn.every(Boolean);
+const uniq=a=>new Set(a.map(x=>x.sj)).size;
+function done(it,i){it.dn[i]=today();L('r',it);if(isDone(it))L('c',it);T(it)}
+function forgot(it,i){it.fg++;it.sch[i]=add(today(),1);for(let j=i+1;j<it.sch.length;j++)if(it.sch[j]<=it.sch[j-1])it.sch[j]=add(it.sch[j-1],1);T(it)}
+const badge=it=>`<span class="chip ${it.df===3?'late':'t'}">${DFN[it.df]}</span><span class="chip t">⭐ ${IMN[it.im]}</span>${it.tg.map(x=>`<span class="chip">#${esc(x)}</span>`).join('')}`;
+
+/* ---------- sync ---------- */
+function merge(a,b){const m={};['subjects','items'].forEach(k=>{const mp={};[...a[k],...b[k]].forEach(x=>{if(!mp[x.id]||(x.u||0)>(mp[x.id].u||0))mp[x.id]=x});m[k]=Object.values(mp)});
+ m.del={...b.del,...a.del};Object.keys(b.del).forEach(k=>{m.del[k]=Math.max(a.del[k]||0,b.del[k])});
+ ['subjects','items'].forEach(k=>m[k]=m[k].filter(x=>!(m.del[x.id]&&m.del[x.id]>=(x.u||0))));
+ const sid=new Set(m.subjects.map(s=>s.id));m.items=m.items.filter(x=>sid.has(x.sj));const iid=new Set(m.items.map(x=>x.id));m.items=m.items.filter(x=>!x.pa||iid.has(x.pa));
+ const lm={};[...a.log,...b.log].forEach(l=>lm[l.k]=l);m.log=Object.values(lm);
+ m.set=(b.su||0)>(a.su||0)?b.set:a.set;m.su=Math.max(a.su||0,b.su||0);return norm(m)}
+async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+ try{const r=await fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:CFG.key,...body}),signal:c.signal});const j=await r.json();if(!j.ok)throw new Error(j.err||'err');return j}finally{clearTimeout(t)}}
+function soft(){const e=document.activeElement;if(e&&/INPUT|TEXTAREA|SELECT/.test(e.tagName)&&(e.closest('#app')||e.closest('#modal'))){const p=document.querySelector('.pill');if(p)p.textContent=syncTxt();return}render()}
+async function sync(manual){if(!CFG.url||busy)return;if(!navigator.onLine){st0='';soft();return}
+ busy=1;st0='';soft();
+ try{const j=await api({a:'get'});if(j.data)S=merge(S,norm(j.data));persist();await api({a:'put',data:S});CFG.dirty=0;CFG.last=Date.now();CFG.err='';
+ }catch(e){CFG.err=String(e.message)==='key'?'গোপন কী মেলেনি':'সংযোগ হয়নি, পরে আবার চেষ্টা হবে'}
+ pc();busy=0;soft()}
+const syncTxt=()=>!CFG.url?'ড্রাইভ সংযুক্ত নয়':busy?'সিঙ্ক হচ্ছে…':!navigator.onLine?'অফলাইন':CFG.err?'⚠️ '+CFG.err:CFG.dirty?'সিঙ্ক বাকি':'সিঙ্ক ✓ '+new Date(CFG.last||Date.now()).toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- views ---------- */
+function homeH(){const t=today(),d=dues(),nw=S.items.filter(i=>i.st===t),cp=S.items.filter(isDone),dn=S.log.filter(l=>l.d===t&&l.t==='r').length,tot=dn+d.length;
+ let h=`<div class="card row"><div class="ring" style="--p:${tot?Math.round(dn/tot*100):100}"><b>${bn(dn)}/${bn(tot)}</b></div><div><b>আজকের রিভিশন</b><div class="muted">${new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})}</div></div></div>
+ <div class="hg">
+ <button class="hc ${hv==='new'?'on':''}" data-a="hv" data-v="new"><span class="ic">🌱</span><small>আজকের নতুন পড়া</small><b>${bn(nw.length)} টপিক</b><em>${bn(uniq(nw))} সাবজেক্ট</em></button>
+ <button class="hc w" data-a="tab" data-id="rev"><span class="ic">⏳</span><small>আজকের রিভিশন পেন্ডিং</small><b>${bn(d.length)} টপিক</b><em>${bn(uniq(d.map(x=>x.it)))} সাবজেক্ট</em></button>
+ <button class="hc ${hv==='all'?'on':''}" data-a="hv" data-v="all"><span class="ic">📚</span><small>মোট</small><b>${bn(S.items.length)} টপিক</b><em>${bn(S.subjects.length)} সাবজেক্ট</em></button>
+ <button class="hc ${hv==='done'?'on':''}" data-a="hv" data-v="done"><span class="ic">🏆</span><small>সম্পূর্ণ কমপ্লিট টপিক</small><b>${bn(cp.length)} টপিক</b><em>${bn(IV().length)} বারই রিভিশন শেষ</em></button></div>
+ <button class="btn big" data-a="addm">＋ নতুন টপিক যোগ করুন</button>`;
+ if(hv){const ls=hv==='new'?nw:hv==='done'?cp:null;
+  h+=`<h2>${hv==='new'?'আজকের নতুন পড়া':hv==='done'?'সম্পূর্ণ কমপ্লিট টপিক':'সাবজেক্ট অনুযায়ী'}</h2>`;
+  if(ls)h+=ls.length?`<div class="list">${ls.map(i=>`<div class="it" style="--c:${(subj(i.sj)||{}).c}">${path(i)}</div>`).join('')}</div>`:`<div class="empty">কিছু নেই</div>`;
+  else h+=`<div class="list">${S.subjects.map(s=>`<div class="it" style="--c:${s.c}"><b>${esc(s.nm)}</b><div class="muted">${bn(S.items.filter(i=>i.sj===s.id).length)} টপিক</div></div>`).join('')||'<div class="empty">কোনো সাবজেক্ট নেই</div>'}</div>`}
+ return h}
+
+const qbtn=it=>it.qs.length?`<button class="btn s g" data-a="qopen" data-id="${it.id}">❓ প্রশ্নে রিভিশন (${bn(it.qs.length)})</button>`:`<button class="btn s g" data-a="qgen" data-id="${it.id}">📷 প্রশ্ন বানান</button>`;
+function revH(){const t=today(),d=dues();let h='';
+ if(!d.length)h+=`<div class="empty">🎉 আজকের কোনো রিভিশন বাকি নেই!</div>`;
+ else h+=`<div class="muted" style="margin-bottom:8px">মোট ${bn(d.length)}টি টপিক বাকি</div><div class="list">`+d.map(({it,i,due})=>{const o=diff(t,due);
+  return `<div class="it" style="--c:${(subj(it.sj)||{}).c}"><div class="muted">${path(it)}</div><div class="row"><b>${bn(i+1)}/${bn(IV().length)} · ${bn(it.sch.length&&IV()[i]!==undefined?diff(it.sch[i],it.st):0)} দিনের রিভিশন</b>${o>0?`<span class="chip late">${bn(o)} দিন দেরি</span>`:'<span class="chip now">আজ</span>'}</div><div class="chips">${badge(it)}</div>${it.note?`<div class="muted" style="margin-top:6px;white-space:pre-wrap">${esc(it.note.slice(0,160))}</div>`:''}<div class="row" style="margin-top:10px">${qbtn(it)}<button class="btn s w" data-a="forgot" data-id="${it.id}" data-i="${i}">ভুলে গেছি (কাল আবার)</button><span class="sp"></span><button class="btn" data-a="done" data-id="${it.id}" data-i="${i}">সম্পন্ন ✓</button></div></div>`}).join('')+`</div>`;
+ const up=S.items.filter(it=>{const i=nxt(it);return i>=0&&it.sch[i]>t&&it.sch[i]<=add(t,7)}).sort((a,b)=>a.sch[nxt(a)]<b.sch[nxt(b)]?-1:1);
+ if(up.length)h+=`<h2>আগামী ৭ দিনে</h2><div class="list">`+up.map(it=>`<div class="it" style="--c:${(subj(it.sj)||{}).c}"><div class="row"><span>${path(it)}</span><span class="sp"></span><span class="chip">${dl(it.sch[nxt(it)])} থেকে</span></div></div>`).join('')+`</div>`;
+ return h}
+
+function itemH(it,lvl){const kids=S.items.filter(x=>x.pa===it.id),t=today(),o=op.has(it.id),i=nxt(it);
+ const stt=!it.st?'<span class="chip">পড়া হয়নি</span>':i<0?'<span class="chip ok">সব রিভিশন শেষ ✓</span>':`<span class="chip ${it.sch[i]<t?'late':it.sch[i]===t?'now':''}">পরের: ${dl(it.sch[i])}</span>`;
+ let h=`<div class="it ${lvl?'sub':''}" style="--c:${(subj(it.sj)||{}).c}"><div class="row" data-a="tg" data-id="${it.id}" style="cursor:pointer"><b>${o?'▾':'▸'} ${esc(it.nm)}</b><span class="sp"></span>${stt}</div><div class="chips">${badge(it)}</div>`;
+ if(o){h+=`<label>নাম</label><input data-nm="${it.id}" value="${esc(it.nm)}">`;
+  if(it.st)h+=`<div class="chips">${it.sch.map((d,k)=>`<span class="chip ${it.dn[k]?'ok':d<t?'late':d===t?'now':''}">${bn(diff(d,it.st))} দিন · ${dl(d)}${it.dn[k]?' ✓':''}</span>`).join('')}</div>`;
+  if(it.st&&i>=0)h+=it.sch[i]<=t?`<div class="row" style="margin-top:10px"><button class="btn s" data-a="done" data-id="${it.id}" data-i="${i}">${bn(i+1)} নং রিভিশন সম্পন্ন ✓</button></div>`:`<div class="muted" style="margin-top:8px">🔒 ${bn(i+1)} নং রিভিশন ${dl(it.sch[i])} তারিখের আগে করা যাবে না</div>`;
+  h+=`<label>পড়ার তারিখ</label><div class="row"><input type="date" max="${t}" value="${it.st||t}"><button class="btn s g" data-a="setst" data-id="${it.id}">${it.st?'তারিখ বদলান (সময়সূচি নতুন হবে)':'পড়া হয়েছে'}</button></div>
+  <div class="row" style="margin-top:10px"><span class="muted">কঠিনতা</span>${[1,2,3].map(v=>`<button class="chip ${it.df===v?'on':''}" data-a="df" data-id="${it.id}" data-i="${v}">${DFN[v]}</button>`).join('')}<span class="muted">গুরুত্ব</span>${[1,2,3].map(v=>`<button class="chip ${it.im===v?'on':''}" data-a="im" data-id="${it.id}" data-i="${v}">${IMN[v]}</button>`).join('')}</div>
+  <div class="chips">${it.tg.map(x=>`<button class="chip t" data-a="rmtag" data-id="${it.id}" data-v="${esc(x)}">#${esc(x)} ×</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><input placeholder="ট্যাগ যোগ করুন"><button class="btn s g" data-a="addtag" data-id="${it.id}">+</button></div>
+  <textarea data-note="${it.id}" placeholder="নোট লিখুন…">${esc(it.note)}</textarea><div class="row"><button class="btn s g" data-a="qopen" data-id="${it.id}">❓ প্রশ্ন (${bn(it.qs.length)})</button><button class="btn s g" data-a="qgen" data-id="${it.id}">📷 ছবি থেকে প্রশ্ন বানান</button></div>`;
+  if(!lvl)h+=`<div class="row"><input placeholder="সাবটপিক যোগ করুন"><button class="btn s g" data-a="addsub" data-id="${it.id}">+</button></div>`;
+  h+=`<div style="text-align:right"><button class="lk r" data-a="del" data-id="${it.id}">${del===it.id?'নিশ্চিত? মুছে যাবে':'মুছুন'}</button></div>`}
+ return h+kids.map(k=>itemH(k,1)).join('')+`</div>`}
+function listH(){const ql=q.toLowerCase(),m=it=>!ql||(it.nm+' '+it.note+' '+it.tg.join(' ')).toLowerCase().includes(ql);
+ const tops=S.items.filter(i=>i.sj===sel&&!i.pa).filter(i=>m(i)||S.items.some(k=>k.pa===i.id&&m(k)));
+ return tops.length?`<div class="list">${tops.map(i=>itemH(i,0)).join('')}</div>`:`<div class="empty">কোনো টপিক নেই</div>`}
+function subjH(){let h=`<div class="row" style="margin-bottom:10px"><input placeholder="নতুন সাবজেক্টের নাম"><button class="btn" data-a="addsubj">যোগ</button></div>`;
+ if(!S.subjects.length)return h+`<div class="empty">প্রথমে একটি সাবজেক্ট যোগ করুন</div>`;
+ if(!subj(sel))sel=S.subjects[0].id;
+ return h+`<div class="sj">${S.subjects.map(x=>`<button class="${x.id===sel?'on':''}" style="--c:${x.c}" data-a="sel" data-id="${x.id}">${esc(x.nm)}</button>`).join('')}</div>
+ <div class="row" style="margin-bottom:10px"><input placeholder="টপিক যোগ করুন"><button class="btn" data-a="addtopic">যোগ</button></div>
+ <input data-q placeholder="🔍 টপিক, নোট বা ট্যাগ খুঁজুন" value="${esc(q)}" style="margin-bottom:10px"><div id="lst">${listH()}</div>
+ <div class="row" style="margin-top:8px"><input data-sn value="${esc(subj(sel).nm)}"><button class="btn s g" data-a="rensj">নাম বদলান</button><button class="lk r" data-a="delsubj" data-id="${sel}">${del===sel?'নিশ্চিত? সব টপিকসহ মুছবে':'সাবজেক্ট মুছুন'}</button></div>`}
+
+function statsH(){const t=today();let a=sm==='w'?add(t,-6):sm==='m'?add(t,-29):fr,b=sm==='c'?to:t;if(a>b)[a,b]=[b,a];if(diff(b,a)>90)a=add(b,-90);
+ const days=[];for(let d=a;d<=b;d=add(d,1))days.push(d);
+ const lg=S.log.filter(l=>l.d>=a&&l.d<=b),cnt=(x,ty)=>lg.filter(l=>l.t===ty&&(!x||l.d===x)).length;
+ const mx=Math.max(1,...days.map(d=>cnt(d,'n')+cnt(d,'r'))),act=new Set(lg.filter(l=>l.t!=='c').map(l=>l.d)).size,d0=dues(),late=d0.filter(x=>x.due<t).length;
+ let h=`<div class="seg">${[['w','৭ দিন'],['m','৩০ দিন'],['c','নির্দিষ্ট তারিখ']].map(([k,v])=>`<button class="${sm===k?'on':''}" data-a="sm" data-id="${k}">${v}</button>`).join('')}</div>`;
+ if(sm==='c')h+=`<div class="row" style="margin-bottom:10px"><input type="date" data-fr value="${fr}"><span>থেকে</span><input type="date" data-to value="${to}"></div>`;
+ h+=`<div class="muted" style="margin-bottom:8px">${dl(a)} – ${dl(b)} (${bn(days.length)} দিন)</div><div class="grid"><div class="stat"><b>${bn(cnt(0,'n'))}</b>নতুন পড়া</div><div class="stat"><b>${bn(cnt(0,'r'))}</b>রিভিশন সম্পন্ন</div><div class="stat"><b>${bn(cnt(0,'c'))}</b>কমপ্লিট টপিক</div><div class="stat"><b>${bn(act)}</b>সক্রিয় দিন</div></div>
+ <div class="card"><div class="row"><b>দিন অনুযায়ী</b><span class="sp"></span><span class="chip" style="color:var(--bl)">■ নতুন</span><span class="chip ok">■ রিভিশন</span></div><div class="cols">${days.map(d=>{const n=cnt(d,'n'),r=cnt(d,'r');return `<div>${days.length<=14?`<span>${bn(n+r)}</span>`:''}<i class="n" style="height:${n/mx*70}px"></i><i style="height:${r/mx*70}px"></i>${days.length<=14?`<span>${bn(+d.slice(8))}</span>`:''}</div>`}).join('')}</div></div>`;
+ h+=`<h2>সাবজেক্ট অনুযায়ী</h2><div class="list">`+S.subjects.map(s=>{const n=lg.filter(l=>l.s===s.id&&l.t==='n').length,r=lg.filter(l=>l.s===s.id&&l.t==='r').length,all=S.items.filter(i=>i.sj===s.id),dn=all.filter(isDone).length;
+  return `<div class="card" style="border-left:5px solid ${s.c}"><b>${esc(s.nm)}</b><div class="muted">নতুন ${bn(n)} · রিভিশন ${bn(r)} · কমপ্লিট ${bn(dn)}/${bn(all.length)}</div><div class="bar"><i style="width:${all.length?dn/all.length*100:0}%;background:${s.c}"></i></div></div>`}).join('')+`</div>`;
+ const weak=S.items.filter(i=>i.fg>0).sort((x,y)=>y.fg-x.fg).slice(0,5);
+ h+=`<h2>এখনকার অবস্থা</h2><div class="grid"><div class="stat"><b>${bn(d0.length)}</b>আজ বাকি</div><div class="stat"><b style="color:var(--warn)">${bn(late)}</b>পেছনে পড়েছে</div><div class="stat"><b>${bn(S.items.reduce((a,i)=>a+i.qs.length,0))}</b>মোট প্রশ্ন</div><div class="stat"><b style="color:var(--warn)">${bn(S.items.reduce((a,i)=>a+i.qs.filter(x=>x.ok===false).length,0))}</b>পারিনি এমন প্রশ্ন</div></div>`;
+ if(weak.length)h+=`<h2>দুর্বল টপিক (বেশি ভুলে গেছেন)</h2>`+weak.map(i=>`<div class="card row"><span>${path(i)}</span><span class="sp"></span><span class="chip late">${bn(i.fg)} বার</span></div>`).join('');
+ return h}
+
+function setH(){let h=`<div class="card"><b>⏱️ রিভিশনের ব্যবধান (দিন)</b><p class="muted">কমা দিয়ে লিখুন। যেমন: 1,3,7,15,30। নতুন পড়া টপিকে প্রযোজ্য হবে, আগেরগুলোর সময়সূচি বদলাবে না।</p><div class="row"><input data-iv value="${IV().join(',')}"><button class="btn s" data-a="saveiv">সেভ</button></div>${imsg?`<p class="muted">${esc(imsg)}</p>`:''}</div>
+ <div class="card"><b>🎨 থিম</b><div class="seg" style="margin:8px 0 0">${[['auto','স্বয়ংক্রিয়'],['light','হালকা'],['dark','গাঢ়']].map(([k,v])=>`<button class="${S.set.theme===k?'on':''}" data-a="theme" data-id="${k}">${v}</button>`).join('')}</div></div>
+ <div class="card"><b>☁️ Google Drive সিঙ্ক</b><p class="muted">অফলাইনেও সব চলে। নেট এলেই নিজে থেকে ড্রাইভে সেভ হয় এবং অন্য ডিভাইসের পরিবর্তন চলে আসে।</p>
+ <div class="row" style="margin-top:10px"><button class="btn g s" data-a="copycode">📋 স্ক্রিপ্টের কোড কপি করুন</button></div>${cmsg?`<p class="muted">${esc(cmsg)}</p>`:''}<label>Apps Script লিংক (Web app URL)</label><input data-url value="${esc(CFG.url||'')}" placeholder="https://script.google.com/macros/s/.../exec"><label>গোপন কী (কোড কপি করলে নিজে থেকে বসে)</label><input data-key value="${esc(CFG.key||'')}">
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="conn">সংযোগ করে সিঙ্ক করুন</button>${CFG.url?`<button class="btn g" data-a="sync">এখনই সিঙ্ক</button>`:''}</div><p class="muted">অবস্থা: ${syncTxt()}</p></div>
+ <div class="card"><b>💾 ফাইল ব্যাকআপ</b><p class="muted">নিচের বাটন চাপলে শেয়ার মেনু আসবে, সেখান থেকে Google Drive বাছুন। ফিরিয়ে আনতে ফাইলটা বাছুন (Drive থেকেও বাছা যায়)।</p><div class="row" style="margin:8px 0"><button class="btn g s" data-a="export">💾 ব্যাকআপ ফাইল পাঠান</button><input type="file" accept=".json,application/json" data-file></div>${merr?`<p class="muted">${esc(merr)}</p>`:''}</div>`;
+ h+=aiH();
+ if(ip)h+=`<div class="card"><b>📲 অ্যাপ ইনস্টল</b><div class="row" style="margin-top:8px"><button class="btn" data-a="inst">হোম স্ক্রিনে যোগ করুন</button></div></div>`;
+ return h}
+
+function modalH(){const o=S.subjects.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.nm)}</option>`).join('');
+ return `<div class="ov" data-a="mclose"><div class="sheet" id="sheet"><h3>নতুন টপিক যোগ করুন</h3><label>সাবজেক্ট</label><select data-f="sj">${o}</select><label>অথবা নতুন সাবজেক্টের নাম</label><input data-f="ns" placeholder="নতুন সাবজেক্ট (ঐচ্ছিক)"><label>টপিকের নাম</label><input data-f="nm"><label>নোট (ঐচ্ছিক)</label><textarea data-f="note"></textarea><label>পড়ার তারিখ</label><input type="date" data-f="d" max="${today()}" value="${today()}"><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" data-f="un" style="width:auto">এখনো পড়িনি (শুধু তালিকায় রাখব)</label><p class="muted" data-err style="color:var(--warn)"></p><div class="row"><button class="btn" data-a="msave">যোগ করুন</button><button class="btn g" data-a="mclose2">বাতিল</button></div></div></div>`}
+
+const CODEGS="// গোপন কী: নিচের লেখাটা বদলে নিজের একটা কঠিন শব্দ বসান (অ্যাপের সেটিংসেও একই কী দেবেন)\nconst SECRET = '@@KEY@@';\nconst FILE_NAME = 'revision-tracker-data.json';\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(25000);\n  try {\n    const r = JSON.parse(e.postData.contents);\n    if (r.key !== SECRET) return out({ ok: false, err: 'key' });\n    const it = DriveApp.getFilesByName(FILE_NAME);\n    const f = it.hasNext() ? it.next() : null;\n    if (r.a === 'get') {\n      return out({ ok: true, data: f ? JSON.parse(f.getBlob().getDataAsString()) : null });\n    }\n    if (r.a === 'put') {\n      const s = JSON.stringify(r.data);\n      if (f) f.setContent(s); else DriveApp.createFile(FILE_NAME, s, MimeType.PLAIN_TEXT);\n      return out({ ok: true });\n    }\n    return out({ ok: false, err: 'action' });\n  } catch (err) {\n    return out({ ok: false, err: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\nfunction doGet() { return out({ ok: true, msg: 'চালু আছে' }); }\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
+const qit=()=>S.items.find(x=>x.id===qi);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PROMPT=n=>`You are a teacher creating active-recall study questions from the attached study material: photos of book pages and/or PDF files (Bengali and/or English, may include maths).
+Rules:
+1. Read EVERY page of EVERY attachment. Produce the maximum number of good question-answer pairs the material supports${n?', but at most '+n+' in total':''}. The number of questions must be proportional to the information on each page: a page dense with facts, definitions, formulas, steps, dates, names or examples should give many questions (often 10-25), a sparse page (little text, mostly diagram or blank, only headings) should give few or none.
+2. Cover every distinct fact once; do not duplicate questions; never invent facts that are not in the material.
+3. Write each question and answer in the same language as the page text (Bengali stays Bengali, English stays English, mixed stays mixed).
+4. Write maths and formulas in plain Unicode text (x², √(a+b), ½, π, ≤). Never use LaTeX or $ signs.
+5. Questions must be self-contained and specific. Answers short but complete (1-4 sentences, or the formula/steps).
+6. Keep questions in the order the content appears.
+7. For each item give "p", the page label: with one attachment just the page number (an image is page 1); with several attachments use "F<k>-<page>" where k is the attachment number in the order given (e.g. "F2-5").
+Return a JSON array of objects with the keys "q", "a" and "p".`;
+function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);res({url:d,b:d.split(',')[1],name:file.name})};im.onerror=rej;im.src=u})}
+function pdfB(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({pdf:1,name:f.name,size:f.size,b:String(r.result).split(',')[1]});r.onerror=rej;r.readAsDataURL(f)})}
+async function addImgs(fl){if(!gen)return;gen.msg='';for(const f of [...fl]){if(gen.files.length>=30){gen.msg='সর্বোচ্চ ৩০টি ফাইল';break}try{gen.files.push(f.type==='application/pdf'||/\.pdf$/i.test(f.name)?await pdfB(f):await shrink(f))}catch(e){gen.msg='একটি ফাইল পড়া যায়নি'}}render()}
+function jparse(t){try{return JSON.parse(t)}catch(e){const k=t.lastIndexOf('},');if(k>0){try{return JSON.parse(t.slice(0,k+1)+']')}catch(x){}}throw e}}
+async function callG(model,parts){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':AI.key},
+ body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.3,maxOutputTokens:32768,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{q:{type:'STRING'},a:{type:'STRING'},p:{type:'STRING'}},required:['q','a']}}}})});
+ if(!r.ok){const e=new Error('http');e.s=r.status;throw e}
+ const j=await r.json(),t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('');return jparse(t)}
+async function genQ(){if(!gen||!AI.key||!gen.files.length||gen.busy)return;const id0=gen.id,n=gen.n;if(gen.files.reduce((a,f)=>a+f.b.length*.75,0)>18e6){gen.msg='মোট সাইজ ১৮ MB-এর বেশি। ফাইল ভাগ করে আলাদাভাবে দিন।';render();return}gen.busy=1;gen.msg='';render();
+ const parts=[{text:PROMPT(n)},...gen.files.flatMap((f,k)=>[{text:'Attachment '+(k+1)+(f.pdf?' (PDF: '+f.name+'):':' (page image):')},{inlineData:{mimeType:f.pdf?'application/pdf':'image/jpeg',data:f.b}}])],ms=[AI.model||'gemini-3.8-flash'];if(ms[0]!=='gemini-3.5-flash-lite')ms.push('gemini-3.5-flash-lite');
+ try{let r=null,er=null;for(const m of ms){try{r=await callG(m,parts);er=null;break}catch(e){er=e;if(![429,500,503,404].includes(e.s))break}}
+  if(er)throw er;
+  const a=(Array.isArray(r)?r:[]).filter(x=>x&&x.q&&x.a).slice(0,n||1000),it=S.items.find(x=>x.id===id0);
+  if(!a.length||!it){if(gen){gen.busy=0;gen.msg='ছবি থেকে প্রশ্ন পাওয়া যায়নি। স্পষ্ট ছবি দিয়ে আবার চেষ্টা করুন।'}render();return}
+  a.forEach(x=>it.qs.push({id:uid(),q:String(x.q),a:String(x.a),p:x.p?String(x.p):'',ok:null,d:today()}));T(it);commit();gen=null;qi=id0;qsh=null;qshow.clear();qf=false
+ }catch(e){if(gen){gen.busy=0;gen.msg=!navigator.onLine?'ইন্টারনেট নেই':e.s===429?'ফ্রি সীমা শেষ। কিছুক্ষণ বা কাল আবার চেষ্টা করুন।':(e.s===400||e.s===403)?'API কী ঠিক নয়, অথবা অনুরোধে সমস্যা হয়েছে':'প্রশ্ন বানানো যায়নি, আবার চেষ্টা করুন'}}
+ render()}
+function genH(){const it=S.items.find(x=>x.id===gen.id);if(!it)return'';
+ return `<div class="ov" data-a="gclose"><div class="sheet" id="sheet"><h3>📷 ছবি/PDF থেকে প্রশ্ন বানান</h3><div class="muted">${path(it)}</div>${AI.key?'':'<p class="muted" style="color:var(--warn)">আগে সেটিংসে Gemini API কী দিন।</p>'}
+ <div class="row" style="margin-top:10px"><label class="btn g s" style="display:inline-block;margin:0">📷 ক্যামেরা<input type="file" accept="image/*" capture="environment" data-gf hidden></label><label class="btn g s" style="display:inline-block;margin:0">📄 ছবি/PDF বাছুন<input type="file" accept="image/*,application/pdf" multiple data-gf hidden></label></div>
+ <div class="muted" style="margin:8px 0">${bn(gen.files.length)}টি ফাইল বাছা হয়েছে। ক্যামেরায় এক এক করে ছবি তুলে যোগ করা যায়। সব মিলিয়ে সর্বোচ্চ ১৮ MB।</div><div class="thumbs">${gen.files.map((f,k)=>`<span class="th">${f.pdf?`<span class="chip t">📄 ${esc(f.name)} (${f.size<1048576?bn(Math.max(1,Math.round(f.size/1024)))+' KB':bn((f.size/1048576).toFixed(1))+' MB'})</span>`:`<img src="${f.url}">`}<button class="lk r" data-a="grm" data-i="${k}">✕</button></span>`).join('')}</div>
+ <label>প্রশ্নের সংখ্যা</label><select data-gn>${[[0,'সর্বোচ্চ সম্ভব (স্বয়ংক্রিয়)'],[30,'সর্বোচ্চ ৩০'],[60,'সর্বোচ্চ ৬০'],[100,'সর্বোচ্চ ১০০']].map(([n,l])=>`<option value="${n}" ${gen.n===n?'selected':''}>${l}</option>`).join('')}</select>
+ <p class="muted">যে পেজে তথ্য বেশি সেখানে বেশি প্রশ্ন, কম তথ্যের পেজে কম প্রশ্ন আসবে।</p>
+ ${gen.msg?`<p class="muted" style="color:var(--warn)">${esc(gen.msg)}</p>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn" data-a="qdoit" ${gen.busy||!gen.files.length||!AI.key?'disabled':''}>${gen.busy?'প্রশ্ন বানানো হচ্ছে… (বড় ফাইলে কয়েক মিনিট লাগতে পারে)':'প্রশ্ন বানান'}</button><button class="btn g" data-a="gclose2">বাতিল</button></div></div></div>`}
+function qH(){const it=qit();if(!it)return'';let ls=it.qs;
+ if(qsh){const m=new Map(ls.map(x=>[x.id,x])),o=qsh.map(k=>m.get(k)).filter(Boolean);ls=o.concat(ls.filter(x=>!qsh.includes(x.id)))}
+ const ok=it.qs.filter(x=>x.ok===true).length,no=it.qs.filter(x=>x.ok===false).length;if(qf)ls=ls.filter(x=>x.ok===false);
+ const i=nxt(it),due=i>=0&&it.sch[i]<=today();
+ return `<div class="ov" data-a="mclose"><div class="sheet wide" id="sheet"><div class="row"><h3 style="flex:1">❓ ${esc(it.nm)}</h3><button class="lk" data-a="mclose2">✕ বন্ধ</button></div>
+ <div class="muted">${path(it)} · মোট ${bn(it.qs.length)} · পেরেছি ${bn(ok)} · পারিনি ${bn(no)}</div>
+ <div class="chips" style="margin:10px 0"><button class="chip ${qsh?'on':''}" data-a="qshuf">🔀 শাফল</button>${qsh?'<button class="chip" data-a="qord">ক্রমানুসারে</button>':''}<button class="chip" data-a="qall">${it.qs.length&&qshow.size>=it.qs.length?'সব উত্তর লুকান':'সব উত্তর দেখান'}</button><button class="chip ${qf?'on':''}" data-a="qfl">শুধু পারিনি</button><button class="chip" data-a="qgen" data-id="${it.id}">📷 আরও প্রশ্ন বানান</button></div>`+
+ (ls.length?ls.map((x,k)=>`<div class="qc"><div class="qq"><b>${bn(k+1)}.</b> ${esc(x.q)}${x.p?` <span class="chip">পেজ ${esc(x.p)}</span>`:''}</div>${qe===x.id?`<textarea data-eq>${esc(x.q)}</textarea><textarea data-ea>${esc(x.a)}</textarea><button class="btn s" data-a="qsave" data-id="${x.id}">সেভ</button>`:''}${qshow.has(x.id)?`<div class="qa">${esc(x.a)}</div>`:''}
+ <div class="row" style="margin-top:8px"><button class="btn s g" data-a="qa" data-id="${x.id}">${qshow.has(x.id)?'উত্তর লুকান':'উত্তর দেখুন'}</button><span class="sp"></span><button class="chip ${x.ok===true?'ok':''}" data-a="qok" data-id="${x.id}" data-i="1">✓ পেরেছি</button><button class="chip ${x.ok===false?'late':''}" data-a="qok" data-id="${x.id}" data-i="0">✗ পারিনি</button><button class="lk" data-a="qedit" data-id="${x.id}">✏️</button><button class="lk r" data-a="qdel" data-id="${x.id}">🗑</button></div></div>`).join(''):`<div class="empty">${qf?'কোনো "পারিনি" প্রশ্ন নেই 🎉':'এখনো প্রশ্ন নেই। "আরও প্রশ্ন বানান" চাপুন।'}</div>`)+
+ (due?`<button class="btn big" data-a="done" data-id="${it.id}" data-i="${i}">${bn(i+1)} নং রিভিশন সম্পন্ন ✓</button>`:'')+`</div></div>`}
+function aiH(){return `<div class="card"><b>🤖 ছবি থেকে প্রশ্ন (Google Gemini, ফ্রি)</b><p class="muted">১) aistudio.google.com/apikey এ গিয়ে ফ্রি API কী নিন। ২) নিচে বসান। কীটা শুধু এই ডিভাইসে থাকে, ড্রাইভে যায় না, তাই প্রতিটি ডিভাইসে একবার দিতে হবে।</p><label>API কী</label><input data-aik type="password" value="${esc(AI.key||'')}"><label>মডেল</label><select data-aim>${[['gemini-3.8-flash','Gemini 3.8 Flash (সেরা মান)'],['gemini-3.5-flash-lite','Gemini 3.5 Flash-Lite (দ্রুত, হালকা)']].map(([v,n])=>`<option value="${v}" ${(AI.model||'gemini-3.8-flash')===v?'selected':''}>${n}</option>`).join('')}</select><div class="row" style="margin-top:10px"><button class="btn" data-a="saveai">সেভ</button></div><p class="muted">⚠️ ফ্রি টিয়ারে পাঠানো ছবি ও লেখা Google তাদের পণ্য উন্নত করতে ব্যবহার করতে পারে। ব্যক্তিগত বা গোপনীয় কিছুর ছবি পাঠাবেন না। ফ্রি ব্যবহারের সীমা শেষ হলে কিছুক্ষণ বা পরের দিন আবার চেষ্টা করুন।</p></div>`}
+
+function render(){const d=dues().length,T0=[['home','🏠','হোম'],['subj','📚','সাবজেক্ট'],['rev','🔁','রিভিশন'],['stats','📊','পরিসংখ্যান'],['set','⚙️','সেটিংস']];
+ document.documentElement.dataset.t=S.set.theme==='auto'?'':S.set.theme;
+ $('#nav').innerHTML=T0.map(([k,i,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-id="${k}"><span>${i}</span>${v}${k==='rev'&&d?`<i>${bn(d)}</i>`:''}</button>`).join('');
+ const ttl={home:'রিভিশন ট্রাকার',subj:'সাবজেক্ট',rev:'আজকের রিভিশন',stats:'পরিসংখ্যান',set:'সেটিংস'}[tab];
+ $('#app').innerHTML=`<div class="top"><h1>${ttl}</h1><button class="pill ${CFG.err||!navigator.onLine?'late':''}" data-a="sync">${syncTxt()}</button></div>`+(tab==='home'?homeH():tab==='subj'?subjH():tab==='rev'?revH():tab==='stats'?statsH():setH());
+ $('#modal').innerHTML=modal?modalH():gen?genH():qi?qH():''}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,i=+b.dataset.i,v=b.dataset.v;
+ if((a==='mclose'||a==='gclose')&&e.target.closest('#sheet'))return;
+ const it=S.items.find(x=>x.id===id),inp=b.previousElementSibling,val=inp&&inp.tagName==='INPUT'?inp.value.trim():'',t=today();
+ const mk=(sj,pa,nm)=>T({id:uid(),sj,pa,nm,note:'',st:null,sch:[],dn:[],df:2,im:2,tg:[],fg:0,qs:[]});
+ if(a!=='del'&&a!=='delsubj')del=null;let ch=1;
+ if(a==='tab'){tab=id;hv=null;ch=0}else if(a==='hv'){hv=hv===v?null:v;ch=0}else if(a==='sel'){sel=id;q='';ch=0}else if(a==='tg'){op.has(id)?op.delete(id):op.add(id);ch=0}
+ else if(a==='sm'){sm=id;ch=0}else if(a==='addm'){modal=true;ch=0}else if(a==='mclose'||a==='mclose2'){modal=false;gen=null;qi=null;qe=null;ch=0}
+ else if(a==='gclose'||a==='gclose2'){gen=null;ch=0}
+ else if(a==='qopen'){qi=id;qsh=null;qf=false;qshow.clear();qe=null;ch=0}
+ else if(a==='qgen'){gen={id,files:[],n:0,busy:0,msg:''};ch=0}
+ else if(a==='grm'){gen.files.splice(i,1);ch=0}
+ else if(a==='qdoit'){ch=0;genQ();return}
+ else if(a==='qshuf'){qsh=shuffle(qit().qs.map(x=>x.id));ch=0}
+ else if(a==='qord'){qsh=null;ch=0}
+ else if(a==='qfl'){qf=!qf;ch=0}
+ else if(a==='qall'){const n=qit().qs;if(qshow.size>=n.length)qshow.clear();else n.forEach(x=>qshow.add(x.id));ch=0}
+ else if(a==='qa'){qshow.has(id)?qshow.delete(id):qshow.add(id);ch=0}
+ else if(a==='qok'){const w=qit(),x=w.qs.find(y=>y.id===id),v=i===1;x.ok=x.ok===v?null:v;T(w)}
+ else if(a==='qdel'){const w=qit();w.qs=w.qs.filter(x=>x.id!==id);T(w)}
+ else if(a==='qedit'){qe=qe===id?null:id;ch=0}
+ else if(a==='qsave'){const w=qit(),x=w.qs.find(y=>y.id===id);if(x){x.q=$('[data-eq]').value;x.a=$('[data-ea]').value;T(w)}qe=null}
+ else if(a==='saveai'){ch=0;AI={key:$('[data-aik]').value.trim(),model:$('[data-aim]').value};try{localStorage.setItem('rt3ai',JSON.stringify(AI))}catch(x){}}
+ else if(a==='sync'){ch=0;sync(1);return}
+ else if(a==='msave'){const f=k=>$('[data-f='+k+']'),nm=f('nm').value.trim(),ns=f('ns').value.trim();let sj=f('sj')&&f('sj').value;
+  if(!nm||(!ns&&!sj)){$('[data-err]').textContent='সাবজেক্ট ও টপিকের নাম দিন';return}
+  if(ns){const s=T({id:uid(),nm:ns,c:COL[S.subjects.length%7]});S.subjects.push(s);sj=s.id}
+  const n=mk(sj,null,nm);n.note=f('note').value;S.items.push(n);if(!f('un').checked)study(n,f('d').value>t?t:f('d').value||t);sel=sj;modal=false;tab='home'}
+ else if(a==='addsubj'){if(!val)return;const s=T({id:uid(),nm:val,c:COL[S.subjects.length%7]});S.subjects.push(s);sel=s.id}
+ else if(a==='rensj'){if(!val)return;T(subj(sel)).nm=val}
+ else if(a==='addtopic'){if(!val)return;const n=mk(sel,null,val);S.items.push(n);op.add(n.id)}
+ else if(a==='addsub'){if(!val)return;S.items.push(mk(it.sj,id,val))}
+ else if(a==='addtag'){const x=val.replace(/^#/,'');if(!x)return;if(!it.tg.includes(x))it.tg.push(x);T(it)}
+ else if(a==='rmtag'){it.tg=it.tg.filter(x=>x!==v);T(it)}
+ else if(a==='df'){it.df=i;T(it)}else if(a==='im'){it.im=i;T(it)}
+ else if(a==='setst'){if(!inp.value)return;study(it,inp.value>t?t:inp.value)}
+ else if(a==='done'){const n=nxt(it);if(n!==i||it.sch[i]>t)return;done(it,i);qi=null}
+ else if(a==='forgot'){forgot(it,i)}
+ else if(a==='del'){if(del!==id){del=id;ch=0}else{const rm=new Set([id]);S.items.forEach(x=>{if(x.pa===id)rm.add(x.id)});rm.forEach(k=>S.del[k]=Date.now());S.items=S.items.filter(x=>!rm.has(x.id));del=null}}
+ else if(a==='delsubj'){if(del!==id){del=id;ch=0}else{S.items.filter(x=>x.sj===id).forEach(x=>S.del[x.id]=Date.now());S.del[id]=Date.now();S.subjects=S.subjects.filter(s=>s.id!==id);S.items=S.items.filter(x=>x.sj!==id);sel=null;del=null}}
+ else if(a==='saveiv'){const x=$('[data-iv]').value.split(/[,\s،]+/).map(Number).filter(n=>n>0&&Number.isInteger(n));const ok=x.length>=1&&x.length<=10&&x.every((n,k)=>!k||n>x[k-1]);if(!ok){imsg='১ থেকে ১০টি বাড়তি ক্রমের পূর্ণ সংখ্যা দিন, যেমন 1,3,7,15,30';ch=0}else{S.set.iv=x;S.su=Date.now();imsg='সেভ হয়েছে ✓'}}
+ else if(a==='theme'){S.set.theme=id;S.su=Date.now()}
+ else if(a==='conn'){CFG.url=$('[data-url]').value.trim();CFG.key=$('[data-key]').value.trim();CFG.err='';pc();ch=0;sync(1);return}
+ else if(a==='export'){ch=0;const js=JSON.stringify(S,null,1),fn='revision-backup-'+t+'.json',f=new File([js],fn,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'রিভিশন ব্যাকআপ'}).catch(()=>{});
+  else{const u=URL.createObjectURL(new Blob([js],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=fn;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+ else if(a==='copycode'){ch=0;if(!CFG.key){CFG.key=uid()+uid()+uid();pc()}const tx=CODEGS.replace('@@KEY@@',CFG.key);
+  (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{cmsg='কপি হয়েছে ✓ এবার Apps Script-এ পেস্ট করুন। গোপন কী নিচের ঘরে বসে গেছে।';render()}).catch(()=>{cmsg='কপি করা যায়নি';render()})}
+ else if(a==='inst'){ch=0;if(ip){ip.prompt();ip=null}}
+ else ch=0;
+ if(ch)commit();render()});
+document.addEventListener('input',e=>{const d=e.target.dataset||{};
+ if(d.note){const it=S.items.find(x=>x.id===d.note);if(it){it.note=e.target.value;T(it);commit()}}
+ else if(d.nm&&!d.f){const it=S.items.find(x=>x.id===d.nm);if(it&&e.target.value.trim()){it.nm=e.target.value;T(it);commit()}}
+ else if('q' in d){q=e.target.value;$('#lst').innerHTML=listH()}});
+document.addEventListener('change',e=>{const d=e.target.dataset||{};
+ if('gf' in d){addImgs(e.target.files);e.target.value='';return}
+ if('gn' in d){gen.n=+e.target.value;return}
+ if('fr' in d){fr=e.target.value||fr;render()}else if('to' in d){to=e.target.value||to;render()}
+ else if('file' in d&&e.target.files[0])e.target.files[0].text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.subjects)||!Array.isArray(o.items))throw 0;S=merge(S,norm(o));commit();merr='ফাইল থেকে ডেটা যোগ হয়েছে ✓'}catch(x){merr='ফাইলটি সঠিক নয়।'}render()})});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.dataset.f&&e.target.nextElementSibling&&e.target.nextElementSibling.tagName==='BUTTON')e.target.nextElementSibling.click()});
+addEventListener('online',()=>sync());addEventListener('offline',soft);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>{if(!document.hidden)sync()},120000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(tab==='set')render()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();sync();
+</script>
+</body>
+</html>
